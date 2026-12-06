@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import quote
 
 import httpx
@@ -100,7 +100,7 @@ def discover(args, client):
             raise ValueError("OpenAlex resolved the query to another DOI")
         state = {
             "provider": "openalex",
-            "started_at": datetime.now(timezone.utc).isoformat(),
+            "started_at": datetime.now(UTC).isoformat(),
             "cited_work": _work_metadata(work, target),
             "target_openalex_id": work["id"].rsplit("/", 1)[-1],
             "citing_doi": subset,
