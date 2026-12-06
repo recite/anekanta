@@ -57,7 +57,7 @@ A sentence can cite three papers for one claim. Check what each contributes. One
 
 ## Development and earlier work
 
-The package supports Python 3.10 and later. Run `make ci` for tests, lint, and type checks, or `make ci-docker` on a standard Python image. On Python 3.13 or later, `make docs` builds the Sphinx documentation with the Furo theme. The documentation includes this README directly.
+The package supports Python 3.13 and later. Run `make ci` for tests, lint, and type checks, or `make ci-docker` on a standard Python image. `make docs` builds the Sphinx documentation with the Furo theme. The documentation includes this README directly.
 
 The wheel includes the discovery, acquisition, and result schemas. Build it with `uv build` and install it with `uv tool install path/to/the-built-wheel.whl`. The sample PDFs and reviewed annotation live in the repository.
 
