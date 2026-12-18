@@ -23,6 +23,7 @@ anekanta = "anekanta.cli:main"
 Repository = "https://github.com/recite/anekanta"
 Homepage = "https://recite.github.io/anekanta/"
 Documentation = "https://recite.github.io/anekanta/"
+Issues = "https://github.com/recite/anekanta/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.14"]
