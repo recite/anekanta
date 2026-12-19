@@ -1,0 +1,4 @@
+# isid.ac.in serves a certificate chain that includes a self-signed
+# certificate (openssl: verify return code 19), so lychee rejects it although
+# browsers open the page. Checked 2026-12-18.
+exclude = ['^https://www\.isid\.ac\.in/']
