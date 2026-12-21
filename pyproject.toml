@@ -1,7 +1,7 @@
 [project]
 name = "anekanta"
 version = "0.1.0"
-description = "Build a database of citation passages with links to their source pages"
+description = "Find how later authors cite a paper and inspect each attribution in context."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

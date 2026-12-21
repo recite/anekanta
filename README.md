@@ -1,4 +1,4 @@
-# Anekanta
+# Anekanta: what do later authors cite a paper for?
 
 What do later authors cite a paper for? One author may borrow its research design, another may report a finding, and a third may challenge its conclusion. Anekanta builds a database of citing passages, linking each quotation to the paper, PDF version, and page where it appeared. A reader can then ask what each passage attributes to the source and whether the source supports that attribution.
 
