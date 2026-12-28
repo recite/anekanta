@@ -5,16 +5,18 @@ import re
 
 def author_year_pattern(author, year, coauthor=None):
     """Match one surname or an explicit pair of surnames in publication order."""
-    if coauthor is not None:
+    if coauthor is None:
+        names = rf"{re.escape(author)}(?:\s+et al\.)?"
+    else:
         # PDF text can retain a line-ending hyphen in either surname.
         first, second = (
             r"(?:-\s+)?".join(map(re.escape, name)) for name in (author, coauthor)
         )
-        return (
-            rf"(?<!\w){first}\s+(?:and|&)\s+{second}"
-            rf"(?:,\s*|\s*\(\s*|\s+){re.escape(year)}[a-z]?(?!\w)"
-        )
-    return re.escape(author) + r"\s?(et al\.)?,?\s?" + re.escape(year)
+        names = rf"{first}\s+(?:and|&)\s+{second}"
+    return (
+        rf"(?<!\w){names}(?:['\u2019]s)?"
+        rf"(?:,\s*|\s*\(\s*|\s+){re.escape(year)}[a-z]?(?!\w)"
+    )
 
 
 def split_sentences(text):
@@ -31,20 +33,22 @@ def split_sentences(text):
           (?<=[.!?])      # Either an end of sentence punct,
         | (?<=[.!?]['"])  # or end of sentence punct and quote.
         )                 # End group of two positive lookbehinds.
-        (?<!  Mr\.   )    # Don't end sentence on "Mr."
-        (?<!  Mrs\.  )    # Don't end sentence on "Mrs."
-        (?<!  Jr\.   )    # Don't end sentence on "Jr."
-        (?<!  Dr\.   )    # Don't end sentence on "Dr."
-        (?<!  Prof\. )    # Don't end sentence on "Prof."
-        (?<!  Sr\.   )    # Don't end sentence on "Sr."
-        (?<!  Sen\.  )
-        (?<!  Ms\.   )
-        (?<!  Rep\.  )
-        (?<!  Gov\.  )
-        (?<!  et\ al\.  )
-        (?<!  i\.e\.  )
-        (?<!  U\.S\.  )
-        (?<!  p\.  )      # Don't end sentence on "p." (page)
+        (?<!  \bMr\.   )    # Don't end sentence on "Mr."
+        (?<!  \bMrs\.  )    # Don't end sentence on "Mrs."
+        (?<!  \bJr\.   )    # Don't end sentence on "Jr."
+        (?<!  \bDr\.   )    # Don't end sentence on "Dr."
+        (?<!  \bProf\. )    # Don't end sentence on "Prof."
+        (?<!  \bSr\.   )    # Don't end sentence on "Sr."
+        (?<!  \bSen\.  )
+        (?<!  \bMs\.   )
+        (?<!  \bRep\.  )
+        (?<!  \bGov\.  )
+        (?<!  \bet\ al\.  )
+        (?<!  \bSt\.   )
+        (?<!  \be\.g\.  )
+        (?<!  \bi\.e\.  )
+        (?<!  \bU\.S\.  )
+        (?<!  \bp\.  )      # Don't end sentence on "p." (page)
         \s+               # Split on whitespace between sentences.
         """,
         re.IGNORECASE | re.VERBOSE,

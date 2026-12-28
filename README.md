@@ -27,7 +27,7 @@ cd anekanta
 uv run anekanta extract testdata/iyengar-2012.json --author Iyengar --year 2012 > passages.jsonl
 ```
 
-The extractor finds eight candidate mentions across five of the 16 PDFs. Each line of output describes one PDF, including its identifier, file hash, search method, and outcome. Each match has a quotation, a PDF page, and a review status. A paper with zero matches gets its own record, as does a paper that could not be read. Compare your output with the [saved results](https://raw.githubusercontent.com/recite/anekanta/master/testout/iyengar-2012.jsonl).
+The extractor finds 16 candidate mentions across five of the 16 PDFs. Eight use a parenthesized year, as in “Iyengar et al. (2012: 427-428).” Each line of output describes one PDF, including its identifier, file hash, search method, and outcome. Each match has a quotation, a PDF page, and a review status. A paper with zero matches gets its own record, as does a paper that could not be read. Compare your output with the [saved results](https://raw.githubusercontent.com/recite/anekanta/master/testout/iyengar-2012.jsonl).
 
 For a two-author work, supply the surnames in publication order, for example `--author Chattopadhyay --coauthor Duflo --year 2004`. This matches both “Chattopadhyay and Duflo (2004)” and “(Chattopadhyay & Duflo, 2004).” Check the bibliography when a year has a suffix such as 2004b. The authors may have published more than one paper that year.
 
@@ -54,8 +54,8 @@ Use `anekanta load` to keep a collection of search results in SQLite. The databa
 From the checkout, load the bundled results and count passages by work. Python supplies SQLite. The query below uses the SQLite command-line client.
 
 ```sh
-uv run anekanta load testout/iyengar-2012.jsonl --db citations.sqlite --collection iyengar-2012 --source-root .
-sqlite3 citations.sqlite "SELECT citing_id, COUNT(*) FROM passages WHERE collection = 'iyengar-2012' GROUP BY citing_id;"
+uv run anekanta load testout/iyengar-2012.jsonl --db citations.sqlite --collection iyengar-2012-v2 --source-root .
+sqlite3 citations.sqlite "SELECT citing_id, COUNT(*) FROM passages WHERE collection = 'iyengar-2012-v2' GROUP BY citing_id;"
 ```
 
 Each collection preserves a particular export. Loading the same bytes under the same name and source root a second time leaves it unchanged. Give a revised export its own collection name. Use the `results` table to count searched PDFs, the `passages` view to inspect occurrences, and the `work_metadata` view to recover the available attributes on either side of a citation. Counts across exports can include the same paper or passage more than once.

@@ -51,11 +51,12 @@ WHERE collection = 'quota-spending'
 ORDER BY source_location, pdf_page, passage_id;
 ```
 
-To repeat extraction, supply the directory containing the 25 PDF versions in the catalog. The example checks their file hashes, writes one manifest per focal work, reuses extracted page text across searches, and saves a fresh export. The original PDFs are held separately. The manual import reads the checked annotation and verifies its work IDs and PDF hash against the manifest.
+The saved matrix uses version 1 of both searches. Version 2 revises sentence boundaries and adds parenthesized years to the single-surname search, so fresh exports can differ. To reproduce the original export, use [the original extractor](https://github.com/recite/anekanta/tree/5edbc15e5770aee110f920a1e153464b76eaa347).
+
+To run extraction, supply the directory containing the 25 PDF versions in the catalog. The example checks their file hashes, writes one manifest per focal work, reuses extracted page text across searches, and saves a fresh export. The original PDFs are held separately. The manual import reads the checked annotation and verifies its work IDs and PDF hash against the manifest.
 
 ```sh
 uv run python examples/quota-spending/extract.py /path/to/quota_spending/lit/papers run/quota-collection
-cmp testout/quota-spending.jsonl run/quota-collection/quota-spending.jsonl
 uv run anekanta import-review run/quota-collection/chattopadhyay_duflo_2004_ecta.json schema/examples/beaman-water.json > run/quota-collection/checked.jsonl
 uv run anekanta load run/quota-collection/checked.jsonl --db citations.sqlite --collection quota-water-checked
 ```

@@ -91,7 +91,7 @@ def run(args):
     pdfminer_version = version("pdfminer.six")
     method = {
         "name": "author-pair-year" if args.coauthor else "author-year",
-        "version": f"1/pdfminer-{pdfminer_version}/ftfy-{version('ftfy')}",
+        "version": f"2/pdfminer-{pdfminer_version}/ftfy-{version('ftfy')}",
         "parameters": search,
     }
     failed = False

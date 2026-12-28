@@ -69,6 +69,7 @@ class LocalExtractionTest(unittest.TestCase):
             and "affective conflict between the parties" in p["quote"]
             for p in a["passages"]
         )
+        assert a["method"]["version"].startswith("2/")
         assert a["source"]["sha256"] == first["sha256"]
         _, again_b, again_a = self.extract([self.papers[0], second, first])
         assert (again_a, again_b) == (a, b)
