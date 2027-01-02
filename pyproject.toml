@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Gaurav Sood"}]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 keywords = ["citation context", "bibliometrics", "metascience", "research software"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,7 +37,7 @@ test = ["pytest>=8", "pytest-cov>=6"]
 [tool.ruff]
 extend-exclude = ["arxiv", "scripts/scholar.py", "scripts/autosumpdf.py"]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]
@@ -78,7 +78,7 @@ exclude = '\.venv|tests|docs|arxiv/'
 builtin = "clear,rare,en-GB_to_en-US"
 
 [tool.uv.dependency-groups]
-docs = {requires-python = ">=3.13"}
+docs = {requires-python = ">=3.14"}
 
 [tool.isort]
 profile = "black"
