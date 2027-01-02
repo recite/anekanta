@@ -12,7 +12,7 @@ ci:
 	$(UV) pytest -q
 
 ci-docker:
-	docker run --rm -v "$(CURDIR):/src:ro" -w /src -e PYTHONDONTWRITEBYTECODE=1 python:3.13 sh -ec 'pip install --quiet uv && mkdir /tmp/checkout && tar --exclude=.venv --exclude=.git --exclude=.ruff_cache --exclude=.pytest_cache -cf - . | tar -xf - -C /tmp/checkout && cd /tmp/checkout && make ci'
+	docker run --rm -v "$(CURDIR):/src:ro" -w /src -e PYTHONDONTWRITEBYTECODE=1 python:3.14-slim sh -ec 'pip install --quiet uv && mkdir /tmp/checkout && tar --exclude=.venv --exclude=.git --exclude=.ruff_cache --exclude=.pytest_cache -cf - . | tar -xf - -C /tmp/checkout && cd /tmp/checkout && make ci'
 
 .PHONY: docs
 docs:
